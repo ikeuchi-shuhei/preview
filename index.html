@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>岡山県久米南町の観光・特産品・ふるさと納税｜くめなん日和</title>
-<meta name="claude:search" content="岡山県久米南町の観光・特産品・飲食店・ふるさと納税・商工業をまとめるポータルサイトのモックアップ。白地にぶどう色と若苗色をアクセントにした雑誌風デザインに、オープニング、文字のせり上がり、横スクロール、カーソル追従などの動きを付けた1ファイルのHTML。写真は等高線模様の仮枠で、各ページに想定URL・title・description・AI質問を表示できる。">
+<meta name="claude:search" content="岡山県久米南町の観光・特産品・飲食店・ふるさと納税・商工業をまとめるポータルサイトのモックアップ。白地にぶどう色と若苗色をアクセントにした雑誌風デザインに、オープニング、文字のせり上がり、横スクロール、カーソル追従などの動きを付けた1ファイルのHTML。対応する箇所に保存済みの地域写真を表示し、素材がない箇所は等高線模様の仮枠を表示する。各ページに想定URL・title・description・AI質問を表示できる。">
 <meta name="description" content="棚田百選の北庄棚田、法然上人生誕の地・誕生寺、ピオーネやシャインマスカット。岡山県久米南町（くめなんちょう）の見どころ・グルメ・特産品をまとめた民間運営の地域ガイドです。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -82,10 +82,13 @@ nav.gnav a:hover::after,nav.gnav a[aria-current]::after,.ul:hover::after{transfo
 
 /* ===== shared parts ===== */
 .ph{position:relative;overflow:hidden;background:var(--pale);aspect-ratio:4/3;color:var(--acc)}
+.ph-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--out)}
 .ph i{position:absolute;inset:-4%;background:var(--topo) center/cover;transition:transform .6s var(--out)}
 .ph.l{background:var(--lime);color:var(--black)}
 .ph.l i{background-image:var(--topo-d)}
 .ph span{position:absolute;left:12px;bottom:10px;font-size:12px;font-weight:700;background:inherit;padding:2px 8px;line-height:1.5}
+.ph.has-photo i{display:none}
+.ph.has-photo span{background:rgba(20,20,20,.68);color:#fff}
 .ph.wide{aspect-ratio:16/8}
 .ph.tall{aspect-ratio:4/5}
 .ph.map{aspect-ratio:16/8}
@@ -93,6 +96,7 @@ nav.gnav a:hover::after,nav.gnav a[aria-current]::after,.ul:hover::after{transfo
 .card{display:block;text-decoration:none;color:var(--ink)}
 .card .ph{margin-bottom:12px}
 .card:hover .ph i{transform:scale(1.12) rotate(1deg)}
+.card:hover .ph.has-photo .ph-photo{transform:scale(1.12) rotate(1deg)}
 .card h3{font-size:19px;font-weight:900;display:inline;background:linear-gradient(var(--lime),var(--lime)) 0 88%/0 40% no-repeat;transition:background-size .4s var(--snap)}
 .card:hover h3{background-size:100% 40%}
 
@@ -155,7 +159,7 @@ nav.gnav a:hover::after,nav.gnav a[aria-current]::after,.ul:hover::after{transfo
 #prog{position:fixed;left:0;top:0;bottom:0;width:4px;z-index:41;background:var(--acc);transform:scaleY(0);transform-origin:top}
 
 /* ===== HERO ===== */
-.hero{position:relative;background:#fff;color:var(--black);min-height:calc(100svh - 98px);display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;border-bottom:2px solid var(--black)}
+.hero{position:relative;background-color:#fff;background-image:linear-gradient(90deg,rgba(255,255,255,.91) 0%,rgba(255,255,255,.78) 48%,rgba(255,255,255,.56) 100%),url("../../画像素材/preview/uemomi.jpg");background-size:cover;background-position:center 56%;color:var(--black);min-height:calc(100svh - 98px);display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;border-bottom:2px solid var(--black)}
 .topo{position:absolute;inset:0;width:100%;height:100%;transform-origin:bottom}
 .topo .tl{fill:none;stroke:#cbbff5;stroke-width:1.4;stroke-dasharray:1;stroke-dashoffset:1;vector-effect:non-scaling-stroke}
 .go .topo .tl{animation:draw 1.1s var(--snap) forwards;animation-delay:calc(var(--i)*35ms)}
@@ -302,6 +306,11 @@ form.f input:focus,form.f textarea:focus,form.f select:focus{outline:none;border
 .news{list-style:none;margin:0;padding:0}
 .news li{display:grid;grid-template-columns:8em minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--rule);font-weight:700}
 .news time{font-family:var(--num);font-weight:900}
+.map-cta{display:flex;justify-content:space-between;align-items:center;gap:24px;border:2px solid var(--rule);padding:24px 28px;background:var(--paper)}
+.map-cta h3{font-size:clamp(22px,3vw,34px);margin-bottom:8px}
+.map-cta p{margin:0}
+.map-cta .note{margin-top:10px}
+@media(max-width:640px){.map-cta{align-items:flex-start;flex-direction:column;padding:20px}}
 
 /* seo panel */
 .seo{display:none;margin:0 0 24px;border:2px dashed var(--grape);padding:12px 16px;font-size:13px;line-height:1.6;background:var(--bg);color:var(--ink)}
@@ -345,7 +354,7 @@ footer .copy{border-top:1px solid #cfcbbf;padding-top:16px;font-size:12px;color:
 <div id="fimg" aria-hidden="true"></div>
 
 <div class="mock"><div class="wrap">
-  <span>モックアップ：写真・店舗・寄付額は仮です。ページ切替はURLの # で再現しています。</span>
+  <span>モックアップ：写真は該当箇所に保存素材を使用。素材がない箇所は仮枠です。店舗・寄付額は仮です。ページ切替はURLの # で再現しています。</span>
   <label><input type="checkbox" id="seo-toggle"> 想定URL・title・description・AI質問を表示</label>
 </div></div>
 
@@ -391,7 +400,31 @@ const NAV=[
   ['features','特集・記事','/features/','季節特集・インタビュー'],
 ];
 let phn=0;
-const ph=(t,c='')=>`<div class="ph ${c} ${(phn++%3===1)?'l':''}"><i></i><span>写真 ― ${t}</span></div>`;
+const PHOTO_DIR='../../画像素材/preview/';
+const PHOTO_RULES=[
+  [/上籾棚田/,'uemomi.jpg'],
+  [/北庄棚田|棚田の夕景|棚田の全景|棚田米/,'kitasho.jpg'],
+  [/水張り/,'kitasho.jpg'],
+  [/冬（1月）|雪景色/,'yuki12.jpg'],
+  [/誕生寺.*(?:夜|星空)|星空.*誕生寺/,'tanjoji_night.jpg'],
+  [/逆木の公孫樹|公孫樹/,'tanjoji_icho.jpg'],
+  [/誕生寺駅|津山線|弓削駅|神目駅|列車/,'chizu.jpg'],
+  [/誕生寺|法然/,'tanjoji.jpg'],
+  [/就農研修|新規就農|就農者|農作業|果樹農家|ぶどう農家/,'nouka46.jpg'],
+  [/シャインマスカット|ぶどう/,'shine.jpg'],
+  [/ゆず/,'yuzu.jpg'],
+  [/川柳公園の桜|川柳公園の春景色/,'sakura33.jpg'],
+  [/かっぱ像|カッピー|河童/,'sakura.jpg'],
+  [/雲海/,'unkai.jpg'],
+  [/蓮/,'hasu.jpg'],
+  [/稲荷/,'inari.jpg'],
+  [/桜|つつじ/,'sakura33.jpg']
+];
+const photoFor=t=>PHOTO_RULES.find(([pattern])=>pattern.test(String(t)))?.[1]||'';
+const ph=(t,c='')=>{
+  const src=photoFor(t),hasPhoto=!!src;
+  return `<div class="ph ${c} ${(phn++%3===1)?'l':''}${hasPhoto?' has-photo':''}">${hasPhoto?`<img class="ph-photo" src="${PHOTO_DIR}${src}" alt="${esc(t)}" loading="lazy" decoding="async">`:''}<i></i><span${hasPhoto?' aria-hidden="true"':''}>${hasPhoto?esc(t):`写真 ― ${esc(t)}`}</span></div>`;
+};
 const card=(href,title,text,tag='',img='')=>`<a class="card" href="#${href}" data-cur="見る">${ph(img||title)}${tag?`<span class="tag"><span class="sq"></span>${tag}</span>`:''}<h3>${title}</h3><p>${text}</p></a>`;
 const M=(t,d=0)=>`<span class="m"><span style="--d:${d}s">${t}</span></span>`;
 
@@ -402,7 +435,7 @@ const SPOTS=[
   ['spots-tanjoji','誕生寺','法然上人の生誕地。逆木の公孫樹は11月に色づく','寺','誕生寺 山門'],
   ['events-nerikuyo','二十五菩薩練供養','毎年4月第3日曜。菩薩の面をつけた行列','行事','練供養の行列'],
   ['spots-michinoeki-kumenan','道の駅くめなん','食堂・直売・工芸品。河童のモニュメントも','立ち寄り','道の駅くめなん'],
-  ['spots-senryu-park','川柳公園・川柳の小径','句碑300基以上。春は桜とつつじ','公園','川柳の小径の句碑'],
+  ['spots-senryu-park','川柳公園・川柳の小径','句碑300基以上。春は桜とつつじ','公園','川柳公園の桜と小径'],
   ['spots-utsukushii-mori','久米南美しい森','キャンプ場・野外音楽堂','アウトドア','キャンプ場'],
 ];
 const FOOD=[
@@ -630,7 +663,16 @@ def('food',{url:'/food/',title:'岡山県久米南町のランチ・カフェ・
   h1:'岡山県久米南町のランチ・カフェ',lead:'岡山県久米南町で誕生寺と棚田を1日で巡るなら、昼食の候補に道の駅くめなんの食堂があります。来店前に営業日と昼食の提供時間を店舗に確認してください。',
   html:()=>`${chips(['すべて','定食・和食','カフェ','パン','道の駅'])}${chips(['すべてのエリア','誕生寺周辺','北庄棚田周辺','弓削駅周辺'])}
   <div class="grid">${FOOD.concat(FOOD).map(f=>card(f[0],f[1],f[2],f[3])).join('')}</div>
-  <h2>地図で探す</h2>${ph('掲載店舗のピン（Googleマップ埋め込み予定）','map')}`});
+  <h2>地図で探す</h2>
+  <div class="map-cta">
+    <div>
+      <p class="note"><span class="sq"></span>Google Maps</p>
+      <h3>久米南町周辺のランチ・カフェ</h3>
+      <p>Googleマップで周辺の飲食店を検索し、場所や経路を確認できます。</p>
+      <p class="note">検索結果には、このサイトに掲載していない店舗が含まれる場合があります。</p>
+    </div>
+    <a class="btn pri" href="https://www.google.com/maps/search/?api=1&amp;query=岡山県久米郡久米南町+ランチ+カフェ" target="_blank" rel="noopener noreferrer">Googleマップで周辺を探す</a>
+  </div>`});
 
 def('products',{url:'/products/',title:'岡山県久米南町の特産品・名物・お土産｜くめなん日和',
   desc:'岡山県久米南町の特産品を紹介します。農協からの出荷量が県内で一番のきゅうり・ゆず、ピオーネやシャインマスカット、白桃、棚田米の旬の時期と買える場所、ふるさと納税での取り寄せ方をまとめました。',
@@ -767,8 +809,11 @@ def('food-sample',{url:'/food/{slug}/',title:'（店名）（ジャンル）｜�
   <div class="cols"><article>
   <h2>おすすめメニュー</h2><p>（料理名・価格帯）</p><h2>店主から</h2><p>（取材コメント）</p>
   <h2>店舗情報</h2><table class="info"><tr><th>住所</th><td>岡山県久米郡久米南町（確認中）</td></tr><tr><th>電話</th><td>（確認中）</td></tr><tr><th>営業時間</th><td>（確認中）</td></tr><tr><th>定休日</th><td>（確認中）</td></tr><tr><th>駐車場</th><td>（確認中）</td></tr><tr><th>確認日</th><td>2026年12月確認（仮）</td></tr></table>
-  <div class="btns"><span class="btn pri">電話する</span><span class="btn">地図アプリで開く</span></div>
-  ${ph('Googleマップ埋め込み','map')}
+  <div class="btns"><span class="btn pri">電話する</span></div>
+  <section class="map-cta" aria-label="地図・アクセス">
+    <div><p class="note"><span class="sq"></span>地図・アクセス</p><p>店舗の住所を確認後、店名と住所からGoogleマップを開くリンクを掲載します。</p></div>
+    <span class="btn" aria-disabled="true">住所確認後に表示</span>
+  </section>
   <h2>近くのスポット</h2><div class="grid">${SPOTS.slice(0,3).map(s=>card(s[0],s[1],'ここから車で約○分',s[3],s[4])).join('')}</div>
   </article><aside><div class="box"><h3>この店の特産品メニュー</h3><a href="#products-grapes">町産ぶどうを使った（例）</a></div><div class="box"><h3>ほかの飲食店</h3><a href="#food">久米南町のランチ一覧へ</a></div></aside></div>`});
 
@@ -834,7 +879,7 @@ feat('features-model-course','/features/model-course/','岡山から日帰りで
 ],'コースの地図','岡山市から岡山県久米南町への日帰りモデルコースです。午前に誕生寺、昼に道の駅くめなん、午後に北庄棚田を回ります。車なしの場合、子連れの場合、雨の日の回り方も紹介します。');
 feat('features-kids-farm','/features/kids-farm/','子どもと田植え体験｜岡山県久米南町の棚田で農業体験','子どもと田植え体験','結論：棚田での田植え・稲刈り体験イベントの時期と申込方法がわかります（内容確認中）。',['体験できること','開催時期','持ち物','申込方法'],'田植え体験','岡山県久米南町の棚田で、子どもと田植えや稲刈りを体験できるイベントを紹介します。体験できること、開催時期、持ち物、申込方法を、主催者への確認が済みしだい掲載します。');
 feat('features-kappa','/features/kappa/','久米南町の河童とカッピー｜かっぱ像の由来（岡山県久米南町）','久米南町の河童とカッピー','岡山県久米南町のマスコットキャラクターは、カッパをモチーフにした「カッピー」です。「川柳の町」のイメージから生まれ、町内にはかっぱ像が立っています。河童の伝説が町に残るかは確認中です。',['カッピーとかっぱ像','かっぱ像のある場所','河童の伝説（確認中）'],'かっぱ像');
-feat('features-tsuyama-line','/features/tsuyama-line/','津山線で途中下車｜誕生寺駅・弓削駅から歩く岡山県久米南町','津山線で途中下車','岡山県久米南町にはJR津山線の誕生寺・弓削・神目の3駅があります。誕生寺駅からは法然上人ゆかりの誕生寺、弓削駅では川柳の投句箱に立ち寄れます。',['誕生寺駅から誕生寺へ','弓削駅の投句箱','駅から歩けるランチ'],'誕生寺駅のホーム','岡山県久米南町にはJR津山線の誕生寺・弓削・神目の3駅があります。誕生寺駅から法然上人ゆかりの誕生寺へ歩き、弓削駅では川柳の投句箱に立ち寄る途中下車の旅を、駅から歩けるランチとあわせて紹介します。');
+feat('features-tsuyama-line','/features/tsuyama-line/','津山線で途中下車｜誕生寺駅・弓削駅から歩く岡山県久米南町','津山線で途中下車','岡山県久米南町にはJR津山線の誕生寺・弓削・神目の3駅があります。誕生寺駅からは法然上人ゆかりの誕生寺、弓削駅では川柳の投句箱に立ち寄れます。',['誕生寺駅から誕生寺へ','弓削駅の投句箱','駅から歩けるランチ'],'津山線の列車','岡山県久米南町にはJR津山線の誕生寺・弓削・神目の3駅があります。誕生寺駅から法然上人ゆかりの誕生寺へ歩き、弓削駅では川柳の投句箱に立ち寄る途中下車の旅を、駅から歩けるランチとあわせて紹介します。');
 
 def('kumenan',{url:'/kumenan/',title:'久米南町とは｜岡山県久米南町の場所・人口・アクセス',
   desc:'岡山県久米南町（くめなんちょう）は川柳と棚田、法然上人ゆかりの誕生寺、果物の町です。人口、面積、岡山ICとJR岡山駅からのアクセス、沖縄県の久米島との違いを紹介します。',
@@ -1084,7 +1129,7 @@ document.addEventListener('pointerover',e=>{
   cur.classList.toggle('big',!!c);if(c)cur.querySelector('em').textContent=c.dataset.cur;
   cur.style.scale=(!c&&a)?'2.6':'1';
   const r=e.target.closest('.idx a');
-  if(r&&FINE&&!RM){fimg.innerHTML=`<div class="ph ${'l'}"><i></i><span>写真 ― ${esc(r.dataset.img)}</span></div>`;fimg.classList.add('on')}else fimg.classList.remove('on');
+  if(r&&FINE&&!RM){const label=r.dataset.img,src=photoFor(label);fimg.innerHTML=`<div class="ph l${src?' has-photo':''}">${src?`<img class="ph-photo" src="${PHOTO_DIR}${src}" alt="" loading="lazy" decoding="async">`:''}<i></i><span${src?' aria-hidden="true"':''}>${src?esc(label):`写真 ― ${esc(label)}`}</span></div>`;fimg.classList.add('on')}else fimg.classList.remove('on');
 });
 
 /* menu */
